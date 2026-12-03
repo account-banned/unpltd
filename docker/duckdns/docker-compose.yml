@@ -1,0 +1,18 @@
+# DuckDNS updater on OMV. Keeps yourname.duckdns.org pointed at the home public IP.
+# Needs no ports: it only makes outbound requests to duckdns.org.
+# Get the subdomain and token from duckdns.org after signing in.
+
+services:
+  duckdns:
+    image: lscr.io/linuxserver/duckdns:latest
+    container_name: duckdns
+    restart: unless-stopped
+    environment:
+      SUBDOMAINS: CHANGE_ME            # the name you picked, without .duckdns.org
+      TOKEN: CHANGE_ME                 # token shown on duckdns.org
+      TZ: America/Toronto              # change to your timezone
+    volumes:
+      - duckdns-config:/config
+
+volumes:
+  duckdns-config:
