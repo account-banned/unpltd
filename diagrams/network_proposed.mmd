@@ -1,0 +1,28 @@
+flowchart TD
+  Internet((Internet))
+  Friends["Friends online<br/>yourname.duckdns.org:25565"]
+  Hitron["Rogers Hitron<br/>Bridge mode<br/>192.168.100.1 (admin only)"]
+  Deco["TP-Link Deco M5 (unconfirmed)<br/>192.168.1.1<br/>DHCP: 192.168.1.100-150<br/>DNS: Pi-hole 192.168.1.5"]
+  Family["Family devices"]
+
+  subgraph OMV["OpenMediaVault 192.168.1.50 (Docker)"]
+    Dockhand["Dockhand :3000"]
+    Minecraft["Minecraft :25565"]
+    DuckDNS["DuckDNS updater"]
+    NPM["Nginx Proxy Manager<br/>ports 80, 443, 81<br/>(host network)"]
+    Apps["Vaultwarden, Jellyfin, Immich, ..."]
+  end
+  subgraph MV["macvlan (own LAN IP)"]
+    Pihole["Pi-hole<br/>192.168.1.5"]
+  end
+
+  Friends --> Internet
+  Internet --> Hitron
+  Hitron --> Deco
+  Deco -- "port 25565 forward" --> Minecraft
+  Deco --> Family
+  Deco --> OMV
+  Family -. "DNS" .-> Pihole
+  Family -- "*.unpltd.net" --> NPM
+  NPM --> Apps
+  DuckDNS -. "keeps name updated" .-> Internet

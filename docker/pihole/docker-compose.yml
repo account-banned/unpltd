@@ -1,0 +1,26 @@
+# Pi-hole (DNS + ad blocking) on its own IP: 192.168.1.5
+# Requires the external network "lan-macvlan" to exist first (create it in Dockhand).
+
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    environment:
+      TZ: America/Toronto              # change to your timezone
+      FTLCONF_webpassword: CHANGE_ME   # admin password for the Pi-hole web page
+      FTLCONF_misc_etc_dnsmasq_d: "true"
+    volumes:
+      - pihole-etc:/etc/pihole
+      - pihole-dnsmasq:/etc/dnsmasq.d
+    networks:
+      lan-macvlan:
+        ipv4_address: 192.168.1.5
+
+networks:
+  lan-macvlan:
+    external: true
+
+volumes:
+  pihole-etc:
+  pihole-dnsmasq:

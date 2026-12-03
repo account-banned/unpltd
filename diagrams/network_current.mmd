@@ -1,0 +1,13 @@
+flowchart TD
+  Internet((Internet))
+  Hitron["Rogers Hitron<br/>Router mode<br/>192.168.0.1"]
+  Deco["TP-Link Deco M5 (unconfirmed)<br/>192.168.1.1<br/>DHCP: default range<br/>DNS: Pi-hole 192.168.1.140"]
+  Family["Family devices<br/>DHCP: default range"]
+  Pihole["Pi-hole<br/>192.168.1.140<br/>(host unknown)"]
+  OMV["OpenMediaVault<br/>192.168.1.133<br/>Storage + Docker"]
+
+  Internet --> Hitron
+  Hitron -- "double NAT" --> Deco
+  Deco --> Family
+  Deco --> OMV
+  Deco -. "DNS" .-> Pihole

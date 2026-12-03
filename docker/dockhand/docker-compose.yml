@@ -1,0 +1,18 @@
+# Dockhand (Docker management UI) on OMV: http://192.168.1.50:3000
+# Bootstrap: start this one with the OMV Compose plugin or "docker compose up -d".
+# Dockhand cannot deploy itself, so it is the only stack not managed in Dockhand.
+# Keep it on the LAN only and turn on login (Settings > Authentication) right after first start.
+
+services:
+  dockhand:
+    image: fnsys/dockhand:latest
+    container_name: dockhand
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dockhand-data:/app/data
+
+volumes:
+  dockhand-data:

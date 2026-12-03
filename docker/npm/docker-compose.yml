@@ -1,0 +1,20 @@
+# Nginx Proxy Manager on OMV's own IP: 192.168.1.50 (host network mode)
+# Uses ports 80 (HTTP), 443 (HTTPS), and 81 (admin page).
+# Before deploying: move the OMV web UI off ports 80 and 443.
+# Admin page: http://192.168.1.50:81
+
+services:
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: npm
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TZ: America/Toronto              # change to your timezone
+    volumes:
+      - npm-data:/data
+      - npm-letsencrypt:/etc/letsencrypt
+
+volumes:
+  npm-data:
+  npm-letsencrypt:
